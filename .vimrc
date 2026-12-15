@@ -47,6 +47,7 @@ set modelines=3
 set textwidth=0
 set hidden
 set mouse=
+set history=100
 
 if has('unix')
   set nofixendofline
@@ -179,6 +180,10 @@ nnoremap <silent> ss :<C-u>setlocal spell!<CR>
 
 inoremap jj <Esc>
 cnoremap jj <Esc>
+
+nnoremap gh 0
+nnoremap gl $
+nnoremap ge G
 
 nnoremap mz :<C-u>10messages<CR>
 
@@ -456,5 +461,4 @@ endif
 
 runtime! conf.d/*.vim
 exec printf(':runtime! conf.d/%s/*.vim', hostname())
-
 " }}}

@@ -44,6 +44,8 @@ export const clojurePlugins: Plugin[] = [
         let g:sexp_mappings = {
              \\ 'sexp_indent': '',
              \\ 'sexp_indent_top': '',
+             \\ 'sexp_put_before': '',
+             \\ 'sexp_put_after': '',
              \\ }
       `,
     },
@@ -87,7 +89,7 @@ export const clojurePlugins: Plugin[] = [
   {
     url: "liquidz/elin",
     dst: "~/src/github.com/liquidz/elin",
-    profiles: ["default"],
+    profiles: ["never"],
     dependencies: [
       "liquidz/elin-coc-source",
       "liquidz/elin-format",
@@ -138,4 +140,16 @@ export const clojurePlugins: Plugin[] = [
     dst: "~/src/github.com/liquidz/elin-nvim-notify",
     profiles: ["neovim"],
   },
+  // {
+  //   url: "liquidz/leelan",
+  //   dst: "~/src/github.com/liquidz/leelan/editor/vim",
+  //   profiles: ["default"],
+  //   cache: {
+  //     before: `lua << EOB
+  //       vim.keymap.set({ 'x', 'o' }, 'al', '<Plug>(leelan_textobj_list)')
+  //       vim.keymap.set({ 'x', 'o' }, 'aF', '<Plug>(leelan_textobj_top_list)')
+  //       vim.keymap.set('n', '<Leader>et', '<Plug>(leelan_op_eval)<Plug>(leelan_textobj_top_list)')
+  //     EOB`,
+  //   },
+  // },
 ];

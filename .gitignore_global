@@ -15,3 +15,5 @@ bar.*
 docs/bugfix
 docs/reviews
 .ha
+
+**/.claude/.cc-writes/

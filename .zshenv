@@ -46,8 +46,8 @@ if [[ -e ~/src/github.com/google/vimscript-language-server/target/debug ]]; then
   PATH="$PATH:${HOME}/src/github.com/google/vimscript-language-server/target/debug"
 fi
 
-if [[ -e /usr/local/opt/libpq/bin ]]; then
-    PATH="$PATH:/usr/local/opt/libpq/bin"
+if [[ -e /opt/homebrew/opt/libpq/bin ]]; then
+    PATH="$PATH:/opt/homebrew/opt/libpq/bin"
 fi
 
 if [[ -e /usr/local/zig ]]; then
@@ -116,8 +116,8 @@ if which nvim > /dev/null 2>&1; then
  else
    alias v=vim
 fi
-alias nvim_latest=~/Downloads/nvim-osx64/bin/nvim
 alias vim=nvim
+alias nvim_latest=~/Downloads/nvim-osx64/bin/nvim
 # }}}
 # docker {{{
 #export DOCKER_TLS_VERIFY="1"
@@ -148,9 +148,6 @@ alias -g DC='$(dc)'
 # }}}
 # plantuml {{{
 alias plantuml="java -jar ~/Downloads/plantuml-1.2021.15.jar -gui $(pwd)"
-# }}}
-# heroku {{{
-export PATH=$PATH:/usr/local/heroku/bin
 # }}}
 # go {{{
 if [[ -e /usr/local/go ]]; then
@@ -269,6 +266,8 @@ function start_review() {
 
   cmux --password helloworld workspace-action --action rename --title "$title"
   cmux --password helloworld workspace-action --action set-color --color green
+  #herdr workspace rename "$HERDR_WORKSPACE_ID" "$title"
+  claude "/review_current_branch"
 }
 
 # }}}

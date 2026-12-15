@@ -10,6 +10,9 @@
     "text"
   ],
   "suggest.noselect": true,
+  // 2026-09-26 以降の coc は watchman 無しでもネイティブの監視を使うようになり、
+  // git リポジトリ内のファイルを開くと nvim の終了が約 2 秒遅くなるので無効化
+  "fileSystemWatch.enable": false,
   // neovim ではこれがあると、意図せず候補が確定されなくていいかも？
   // まだ検証が不十分だけど
   //"suggest.keepCompleteopt": true,
@@ -27,24 +30,18 @@
   // "deno.unstable": true,
 
   "tsserver.formatOnType": true,
-  "eslint.autoFixOnSave": true,
-  "eslint.validate": [
-    "javascript",
-    "javascriptreact",
-    "typescript",
-    "typescriptreact"
-  ],
-  "coc.preferences.formatOnSaveFiletypes": [
-    "css",
-    "html",
-    //"markdown",
-    "typescriptreact",
-    "typescript",
-    //"javascriptreact",
-    //"javascript",
-    "json"
-    //"graphql"
-  ],
+  // "eslint.autoFixOnSave": true,
+  // "eslint.validate": [
+  //   "javascript",
+  //   "javascriptreact",
+  //   "typescript",
+  //   "typescriptreact"
+  // ],
+  "coc.preferences.formatOnSaveFiletypes": ["css", "html", "json"],
+  //"markdown",
+  //"javascriptreact",
+  //"javascript",
+  //"graphql"
 
   // cf. https://github.com/neoclide/coc-tsserver#configuration-options
   // "typescript.inlayHints.parameterNames.enabled": "all",

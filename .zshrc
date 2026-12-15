@@ -212,7 +212,6 @@ export SDKMAN_DIR="$HOME/.sdkman"
 export WASMTIME_HOME="$HOME/.wasmtime"
 
 export PATH="$WASMTIME_HOME/bin:$PATH"
-export PATH="/usr/local/opt/curl/bin:$PATH"
 export PATH="/opt/homebrew/bin:$PATH"
 export PATH="/opt/homebrew/opt/openssl@3/bin:$PATH"
 #export PATH=$HOME/.nodebrew/current/bin:$PATH
@@ -265,7 +264,6 @@ function __prompt_preexec() {
 preexec_functions+=(__prompt_preexec)
 precmd_functions+=(__prompt_precmd)
 
-
 [ -f ~/.fzf.zsh ] && source ~/.fzf.zsh
 
 if [ -f ~/.zinit/bin/zinit.zsh ] ; then
@@ -307,3 +305,4 @@ esac
 
 eval "$(atuin init zsh)"
 . "$HOME/.local/bin/env"
+eval "$(mise activate zsh)"

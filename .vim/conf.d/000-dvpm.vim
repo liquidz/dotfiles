@@ -1,3 +1,4 @@
+finish
 function! s:git_pull(path, url) abort
   if !isdirectory(a:path)
     execute printf('silent! !git clone %s %s', a:url, a:path)

@@ -37,26 +37,26 @@ export const codeCompanionPlugins: Plugin[] = [
     },
   },
 
-  {
-    url: "OXY2DEV/markview.nvim",
-    profiles: ["neovim"],
-    dependencies: ["olimorris/codecompanion.nvim"],
-    cache: {
-      after: `lua << EOB
-        local presets = require("markview.presets");
+  //{
+  //  url: "OXY2DEV/markview.nvim",
+  //  profiles: ["neovim"],
+  //  dependencies: ["olimorris/codecompanion.nvim"],
+  //  cache: {
+  //    after: `lua << EOB
+  //      local presets = require("markview.presets");
 
-        require("markview").setup({
-          markdown = {
-            headings = presets.headings.marker
-          },
-          preview = {
-            filetypes = { "markdown" },
-            ignore_buftypes = {},
-          },
-        });
-      EOB`,
-    },
-  },
+  //      require("markview").setup({
+  //        markdown = {
+  //          headings = presets.headings.marker
+  //        },
+  //        preview = {
+  //          filetypes = { "markdown" },
+  //          ignore_buftypes = {},
+  //        },
+  //      });
+  //    EOB`,
+  //  },
+  //},
 
   //{
   //  url: "MeanderingProgrammer/render-markdown.nvim",
@@ -95,7 +95,7 @@ export const codeCompanionPlugins: Plugin[] = [
     cache: {
       after: `lua << EOB
         --vim.keymap.set('n', '<Leader>ai', ':CodeCompanionActions<CR>', { noremap = true, silent = true })
-        vim.keymap.set('n', '<Leader>ai', ':CodeCompanionChat<CR>', { noremap = true, silent = true })
+        --vim.keymap.set('n', '<Leader>ai', ':CodeCompanionChat<CR>', { noremap = true, silent = true })
 
         local function deep_merge(t1, t2)
           local t = {}
@@ -120,26 +120,27 @@ export const codeCompanionPlugins: Plugin[] = [
           opts = {
             language = "Japanese",
           },
+          adapters = {
+            bedrock = function()
+              return require("codecompanion.adapters").extend("openai", {  -- OpenAI互換エンドポイントを使用
+                schema = {
+                  model = {
+                    default = "anthropic.claude-3-5-sonnet-20240620-v1:0",  -- BedrockのClaudeモデルID
+                  },
+                },
+                opts = {
+                  --base_url = "https://bedrock-runtime.us-east-1.amazonaws.com",  -- リージョンに合わせる
+                  base_url = "https://bedrock-runtime.ap-northeast-1.amazonaws.com",  -- リージョンに合わせる
+                  api_key = "dummy",  -- BedrockはSigV4使用のため不要
+                  -- AWS認証は環境変数で処理
+                },
+              })
+            end,
+          },
           strategies = {
-            __chat = {
-              adapter = "anthropic",
-              --model = "claude-sonnet-4-20250514",
-              model = "claude-sonnet-4-5-20250929-v1:0",
-              keymaps = {
-                send = {
-                  modes = { n = "<C-s>", i = "<C-s>" }
-                },
-                close = {
-                  modes = { n = "<C-c>", i = "<C-c>" },
-                },
-              },
-              opts = {
-                auto_submit_success = true,
-              }
-            },
-
             chat = {
-              adapter = "copilot",
+              --adapter = "copilot",
+              adapter = "bedrock",
               --adapter = "acp",
               opts = {
                 completion_provider = "coc", -- blink|cmp|coc|default
@@ -175,11 +176,14 @@ export const codeCompanionPlugins: Plugin[] = [
                 }
               }
             },
+
             inline = {
-              adapter = "copilot",
+              --adapter = "copilot",
+              adapter = "bedrock",
             },
             cmd = {
-              adapter = "copilot",
+              --adapter = "copilot",
+              adapter = "bedrock",
             }
           },
           prompt_library = {
@@ -213,21 +217,20 @@ export const codeCompanionPlugins: Plugin[] = [
       EOB`,
     },
   },
-
-  {
-    url: "atusy/aibou.nvim",
-    profiles: ["neovim"],
-    dependencies: [
-      "olimorris/codecompanion.nvim",
-    ],
-    cache: {
-      after: `lua << EOB
-        vim.keymap.set("n", "<leader>aI", function()
-          require("aibou.codecompanion").start({
-            user_prompt = "ペアプログラミングをしましょう！バッファの差分は都度送ります。あなたはゼノブレイドのノポン人のキャラクターになりきってください。",
-          })
-        end, { desc = "Start aibou" })
-      EOB`,
-    },
-  },
+  //{
+  //  url: "atusy/aibou.nvim",
+  //  profiles: ["neovim"],
+  //  dependencies: [
+  //    "olimorris/codecompanion.nvim",
+  //  ],
+  //  cache: {
+  //    after: `lua << EOB
+  //      vim.keymap.set("n", "<leader>aI", function()
+  //        require("aibou.codecompanion").start({
+  //          user_prompt = "ペアプログラミングをしましょう！バッファの差分は都度送ります。あなたはゼノブレイドのノポン人のキャラクターになりきってください。",
+  //        })
+  //      end, { desc = "Start aibou" })
+  //    EOB`,
+  //  },
+  //},
 ];

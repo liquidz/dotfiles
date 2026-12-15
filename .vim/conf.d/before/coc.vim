@@ -49,12 +49,15 @@ command! LspCodeActionCursor :call CocActionAsync('codeAction', 'cursor')
 
 "command! LspRenameSymbol :call CocAction('rename')
 
-aug MyCocSetting
-  au!
-  "au FileType typescript,typescriptreact,css nnoremap <buffer> K :call CocActionAsync('doHover')<CR>
-  au BufRead *.ts,*.tsx,*.css,*.scm nnoremap <buffer> K :call CocActionAsync('doHover')<CR>
-  au BufEnter *.ts,*.tsx,*.css,*.scm nnoremap <buffer> K :call CocActionAsync('doHover')<CR>
-aug END
+"aug MyCocSetting
+"  au!
+"  "au FileType typescript,typescriptreact,css nnoremap <buffer> K :call CocActionAsync('doHover')<CR>
+"  au BufRead *.ts,*.tsx,*.css,*.scm nnoremap <buffer> K :call CocActionAsync('doHover')<CR>
+"  au BufEnter *.ts,*.tsx,*.css,*.scm nnoremap <buffer> K :call CocActionAsync('doHover')<CR>
+"aug END
+
+nmap <silent> K :call CocActionAsync('doHover')<CR>
+nmap <silent> K :call CocActionAsync('doHover')<CR>
 
 highlight MyCocInlayHint ctermfg=5 guifg=#3b474f
 hi link CocInlayHint MyCocInlayHint
